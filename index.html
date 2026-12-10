@@ -77,7 +77,6 @@ html[data-theme="light"] .brand span{color:rgba(20,35,60,.4);}
   display:flex;justify-content:space-between;align-items:center;
   margin-top:10px;gap:8px;flex:0 0 auto;
 }
-.tool-left{display:flex;gap:8px;flex-wrap:wrap;}
 .chip-btn{
   appearance:none;-webkit-appearance:none;border:0;outline:0;
   background:#000;color:#fff;border-radius:999px;
@@ -377,7 +376,7 @@ html[data-theme="light"] #board::before{
   content:"";position:absolute;left:50%;top:-3px;width:6px;height:9px;
   background:#7d8da2;transform:translateX(-50%);border-radius:2px;
 }
-.ic-rain{background:conic-gradient(#c9736f,#e0c65f,#7cae92,#7d9fc6,#9a8ec2,#c493b0,#c9736f);}
+.ic-rain{background:conic-gradient(#c9736f,#e2c862,#7cae92,#7d9fc6,#9a8ec2,#c493b0,#c9736f);}
 .ic-volt{background:#8ec6e8;}
 .ic-volt::after{
   content:"";position:absolute;inset:0;background:#f4fbff;
@@ -584,7 +583,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     <div class="tool-row">
       <button class="chip-btn" id="accBtn" type="button">登录/注册</button>
       <button class="chip-btn" id="noticeBtn" type="button">
-        <span class="nv" id="verChip">v1.1.6</span>
+        <span class="nv" id="verChip">v1.1.7</span>
         <span>公告</span>
       </button>
     </div>
@@ -836,7 +835,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var ROWS = 13;
   var COLS = 11;
 
-  /* 普通元素 0~5；特殊元素从 6 开始 */
+  var NORMAL = 6;      /* 普通元素 0~5 */
   var BOMB = 6;
   var LIGHTNING = 7;
   var RAINBOW = 8;
@@ -853,14 +852,13 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHALLENGE_BOMB_MAX = 6;
 
-  /* 六种普通元素：橙块已移除，黄块提亮 */
   var TYPES = [
-    { shape: 'rect',     color: '#c9736f' }, // 红方块
-    { shape: 'rect',     color: '#e2c862' }, // 黄方块（提亮）
-    { shape: 'circle',   color: '#7cae92' }, // 绿圆
-    { shape: 'heart',    color: '#9a8ec2' }, // 紫心
-    { shape: 'heart',    color: '#c493b0' }, // 粉心
-    { shape: 'triangle', color: '#7d9fc6' }  // 蓝三角
+    { shape: 'rect',     color: '#c9736f' },
+    { shape: 'rect',     color: '#e2c862' },
+    { shape: 'circle',   color: '#7cae92' },
+    { shape: 'heart',    color: '#9a8ec2' },
+    { shape: 'heart',    color: '#c493b0' },
+    { shape: 'triangle', color: '#7d9fc6' }
   ];
 
   var LEVEL_POOL = [350, 500, 650, 720, 780, 845, 920, 970, 1160, 1270, 1300, 1400, 1500, 1600, 1700];
@@ -871,7 +869,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var UKEY = 'deepblue.match3.v4.users';
   var SKEY = 'deepblue.match3.v4.session';
   var SETKEY = 'deepblue.match3.v4.settings';
-  var VERSION = '1.1.6';
+  var VERSION = '1.1.7';
 
   var PRICE = { bomb: 150, rainbow: 300, lightning: 540, nuke: 1150 };
 
@@ -886,16 +884,25 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHANGELOG = [
     {
-      v: '1.1.6',
+      v: '1.1.7',
       date: '本次更新',
       items: [
-        '删除橙色方块，棋盘普通元素调整为 6 种',
-        '黄色方块亮度提升，更容易与红色方块区分',
-        '新增道具「电光球」：2×2 方形 / 2×3 长方形同色合成',
-        '电光球点击可消除棋盘 24 个随机位置元素',
-        '电光球特效沿用彩虹球波纹，颜色改为浅蓝',
-        '道具商城新增电光球，售价 540 积分',
-        '电光球数量与使用次数一并写入云存档'
+        '修复电光球在关卡中无法合成的 bug',
+        '电光球改为真正的 2×2 正方形 / 2×3 长方形同色区域合成',
+        '只要交换形成同色方块矩形即刻判定为有效，无需依赖三连',
+        '合成后矩形区域参与消除，中心位置生成电光球',
+        '开局与补充生成时避开正方形，避免无意义的自动合成',
+        '电光球消除 24 个随机元素与浅蓝波纹特效保持不变'
+      ]
+    },
+    {
+      v: '1.1.6',
+      date: '历史版本',
+      items: [
+        '删除橙色方块，普通元素调整为 6 种',
+        '黄色方块亮度提升，更易辨认',
+        '新增道具「电光球」：点击消除 24 个随机元素，浅蓝波纹',
+        '道具商城新增电光球，售价 540 积分'
       ]
     },
     {
@@ -1140,6 +1147,13 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         var b = 480 + Math.min(n, 6) * 70;
         tone(c, b, 0.1, 'sine', 0.13, b * 1.55);
         tone(c, b * 0.55, 0.16, 'triangle', 0.07, b);
+      });
+    },
+    formvolt: function () {
+      playSfx(function (c) {
+        tone(c, 760, 0.1, 'sine', 0.09, 1240);
+        tone(c, 1240, 0.12, 'sine', 0.07, 1680, 0.06);
+        noiseBurst(c, 0.12, 0.04, 3600, 0.03);
       });
     },
     bomb: function () {
@@ -1906,7 +1920,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     renderAcc();
   }
 
-  /* ================= 棋盘 ================= */
+  /* ================= 棋盘生成 ================= */
   function spawnTile(typeIdx, r, c, visualRow) {
     var t = { type: typeIdx, r: r, c: c, el: null, inner: null };
 
@@ -1934,8 +1948,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   function placeTile(t) { placeAt(t, t.r, t.c); }
 
+  /* 生成时避开三连与 2×2 同色方块，防止开局自动消除 */
   function safeType(r, c) {
     var avoid = [];
+
     var h1 = c >= 2 ? G.grid[r][c - 1] : null;
     var h2 = c >= 2 ? G.grid[r][c - 2] : null;
     if (h1 && h2 && h1.type === h2.type) avoid.push(h1.type);
@@ -1944,9 +1960,19 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var v2 = r >= 2 ? G.grid[r - 2][c] : null;
     if (v1 && v2 && v1.type === v2.type) avoid.push(v1.type);
 
+    if (r >= 1 && c >= 1) {
+      var d1 = G.grid[r - 1][c - 1];
+      var d2 = G.grid[r - 1][c];
+      var d3 = G.grid[r][c - 1];
+      if (d1 && d2 && d3 &&
+          d1.type === d2.type && d2.type === d3.type) {
+        avoid.push(d1.type);
+      }
+    }
+
     var type = randType();
     var guard = 0;
-    while (avoid.indexOf(type) !== -1 && guard < 40) {
+    while (avoid.indexOf(type) !== -1 && guard < 60) {
       type = randType();
       guard++;
     }
@@ -2008,24 +2034,33 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   }
 
   /* ================= 匹配分析 ================= */
-  function analyzeBoard() {
+  function rectHasTrigger(ry, rx, hh, ww, trigger) {
+    if (!trigger) return false;
+    for (var i = 0; i < trigger.length; i++) {
+      var p = trigger[i];
+      if (!p) continue;
+      if (p.r >= ry && p.r < ry + hh && p.c >= rx && p.c < rx + ww) return true;
+    }
+    return false;
+  }
+
+  function analyzeBoard(trigger) {
     var hRuns = [];
     var vRuns = [];
-    var r, c;
+    var r, c, i, j;
 
     for (r = 0; r < ROWS; r++) {
       c = 0;
       while (c < COLS) {
         var t0 = G.grid[r][c];
-        if (!t0 || t0.type >= BOMB) { c++; continue; }
+        if (!t0 || t0.type >= NORMAL) { c++; continue; }
         var cEnd = c + 1;
         while (cEnd < COLS) {
           var t1 = G.grid[r][cEnd];
           if (!t1 || t1.type !== t0.type) break;
           cEnd++;
         }
-        var lenH = cEnd - c;
-        if (lenH >= 3) hRuns.push({ row: r, c0: c, c1: cEnd - 1, len: lenH });
+        if (cEnd - c >= 3) hRuns.push({ row: r, c0: c, c1: cEnd - 1, len: cEnd - c });
         c = cEnd;
       }
     }
@@ -2034,15 +2069,14 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       r = 0;
       while (r < ROWS) {
         var s0 = G.grid[r][c];
-        if (!s0 || s0.type >= BOMB) { r++; continue; }
+        if (!s0 || s0.type >= NORMAL) { r++; continue; }
         var rEnd = r + 1;
         while (rEnd < ROWS) {
           var s1 = G.grid[rEnd][c];
           if (!s1 || s1.type !== s0.type) break;
           rEnd++;
         }
-        var lenV = rEnd - r;
-        if (lenV >= 3) vRuns.push({ col: c, r0: r, r1: rEnd - 1, len: lenV });
+        if (rEnd - r >= 3) vRuns.push({ col: c, r0: r, r1: rEnd - 1, len: rEnd - r });
         r = rEnd;
       }
     }
@@ -2053,10 +2087,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       var k = rr * COLS + cc;
       if (!mark[k]) { mark[k] = 1; cells.push(k); }
     }
-    for (var i = 0; i < hRuns.length; i++) {
+    for (i = 0; i < hRuns.length; i++) {
       for (var x = hRuns[i].c0; x <= hRuns[i].c1; x++) addCell(hRuns[i].row, x);
     }
-    for (var j = 0; j < vRuns.length; j++) {
+    for (j = 0; j < vRuns.length; j++) {
       for (var y = vRuns[j].r0; y <= vRuns[j].r1; y++) addCell(y, vRuns[j].col);
     }
 
@@ -2064,9 +2098,9 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var used = {};
     var allRuns = hRuns.concat(vRuns);
 
-    /* 五连直线 → 彩虹球 */
-    for (var a = 0; a < allRuns.length; a++) {
-      var run = allRuns[a];
+    /* 1) 五连直线 → 彩虹球 */
+    for (i = 0; i < allRuns.length; i++) {
+      var run = allRuns[i];
       if (run.len < 5) continue;
       var rr, cc;
       if (run.row !== undefined) {
@@ -2076,13 +2110,54 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         cc = run.col;
         rr = Math.floor((run.r0 + run.r1) / 2);
       }
-      var k = rr * COLS + cc;
-      if (used[k]) continue;
-      used[k] = 1;
+      var k1 = rr * COLS + cc;
+      if (used[k1]) continue;
+      used[k1] = 1;
       specials.push({ r: rr, c: cc, kind: 'rainbow' });
     }
 
-    /* T / 十字交叉 → 炸弹 */
+    /* 2) 2×2 正方形 / 2×3 长方形 → 电光球（交换触发） */
+    if (trigger && trigger.length) {
+      var shapes = [[2, 3], [3, 2], [2, 2]];
+      for (var si = 0; si < shapes.length; si++) {
+        var hh = shapes[si][0];
+        var ww = shapes[si][1];
+        for (var ry = 0; ry + hh <= ROWS; ry++) {
+          for (var rx = 0; rx + ww <= COLS; rx++) {
+            if (!rectHasTrigger(ry, rx, hh, ww, trigger)) continue;
+
+            var base = G.grid[ry][rx];
+            if (!base || base.type >= NORMAL) continue;
+            var tp = base.type;
+            var okRect = true;
+            var conflict = false;
+
+            for (var yy = ry; yy < ry + hh && okRect; yy++) {
+              for (var xx = rx; xx < rx + ww; xx++) {
+                var gt = G.grid[yy][xx];
+                if (!gt || gt.type !== tp) { okRect = false; break; }
+                if (used[yy * COLS + xx]) { conflict = true; break; }
+              }
+            }
+            if (!okRect || conflict) continue;
+
+            for (var yy2 = ry; yy2 < ry + hh; yy2++) {
+              for (var xx2 = rx; xx2 < rx + ww; xx2++) {
+                var kk = yy2 * COLS + xx2;
+                used[kk] = 1;
+                if (!mark[kk]) { mark[kk] = 1; cells.push(kk); }
+              }
+            }
+
+            var cr = ry + Math.floor((hh - 1) / 2);
+            var cx = rx + Math.floor((ww - 1) / 2);
+            specials.push({ r: cr, c: cx, kind: 'lightning' });
+          }
+        }
+      }
+    }
+
+    /* 3) T / 十字交叉 → 炸弹 */
     for (var m = 0; m < hRuns.length; m++) {
       for (var n = 0; n < vRuns.length; n++) {
         var h = hRuns[m];
@@ -2096,7 +2171,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       }
     }
 
-    /* 四连额外概率生成炸弹 */
+    /* 4) 四连 → 炸弹（概率） */
     for (var q = 0; q < allRuns.length; q++) {
       var rn = allRuns[q];
       if (rn.len !== 4) continue;
@@ -2109,48 +2184,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         bc = rn.col;
         br = Math.floor((rn.r0 + rn.r1) / 2);
       }
-      var kk = br * COLS + bc;
-      if (used[kk]) continue;
-      used[kk] = 1;
+      var k2 = br * COLS + bc;
+      if (used[k2]) continue;
+      used[k2] = 1;
       specials.push({ r: br, c: bc, kind: 'bomb' });
-    }
-
-    /* 2×2 方形 / 2×3 长方形 → 电光球 */
-    var rectShapes = [[2, 3], [3, 2], [2, 2]];
-    for (var ry = 0; ry < ROWS; ry++) {
-      for (var rx = 0; rx < COLS; rx++) {
-        var base = G.grid[ry][rx];
-        if (!base || base.type >= BOMB) continue;
-        var kb2 = ry * COLS + rx;
-        if (!mark[kb2] || used[kb2]) continue;
-        var tp = base.type;
-
-        for (var si = 0; si < rectShapes.length; si++) {
-          var hh = rectShapes[si][0];
-          var ww = rectShapes[si][1];
-          if (ry + hh > ROWS || rx + ww > COLS) continue;
-
-          var ok = true;
-          var conflict = false;
-          for (var yy = ry; yy < ry + hh && ok; yy++) {
-            for (var xx = rx; xx < rx + ww; xx++) {
-              var g2 = G.grid[yy][xx];
-              var k2 = yy * COLS + xx;
-              if (!g2 || g2.type !== tp || !mark[k2]) { ok = false; break; }
-              if (used[k2]) { conflict = true; break; }
-            }
-          }
-          if (!ok || conflict) continue;
-
-          var cr = ry + Math.floor((hh - 1) / 2);
-          var cx = rx + Math.floor((ww - 1) / 2);
-          for (var yy2 = ry; yy2 < ry + hh; yy2++) {
-            for (var xx2 = rx; xx2 < rx + ww; xx2++) used[yy2 * COLS + xx2] = 1;
-          }
-          specials.push({ r: cr, c: cx, kind: 'lightning' });
-          break;
-        }
-      }
     }
 
     return { cells: cells, specials: specials };
@@ -2195,7 +2232,12 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     t.inner.classList.remove('pop');
     void t.inner.offsetWidth;
     t.inner.classList.add('pop');
-    SFX.item();
+
+    if (kind === 'lightning') {
+      SFX.formvolt();
+    } else {
+      SFX.item();
+    }
   }
 
   function collapseAndRefill() {
@@ -2274,14 +2316,17 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     return G.isChallenge && G.bombUsed >= CHALLENGE_BOMB_MAX;
   }
 
-  function resolveBoard(gen) {
+  function resolveBoard(gen, trigger) {
     var chain = 0;
+    var isFirst = true;
 
     function step() {
       return new Promise(function (resolve) {
         if (gen !== G.gen) { resolve(chain); return; }
 
-        var info = analyzeBoard();
+        var info = analyzeBoard(isFirst ? trigger : null);
+        isFirst = false;
+
         if (!info.cells.length) { resolve(chain); return; }
 
         chain++;
@@ -2342,10 +2387,12 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     SFX.swap();
     swapPair(a, b);
 
+    var trigger = [{ r: a.r, c: a.c }, { r: b.r, c: b.c }];
+
     setTimeout(function () {
       if (gen !== G.gen) { G.busy = false; return; }
 
-      if (!analyzeBoard().cells.length) {
+      if (!analyzeBoard(trigger).cells.length) {
         swapPair(a, b);
         wobble(a);
         wobble(b);
@@ -2356,7 +2403,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         return;
       }
 
-      resolveBoard(gen).then(function () {
+      resolveBoard(gen, trigger).then(function () {
         if (gen !== G.gen) { G.busy = false; return; }
         G.busy = false;
         maybeFinish();
