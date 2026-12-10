@@ -26,7 +26,6 @@ html[data-theme="light"] body{background:#eef3fa;color:#121a26;}
 }
 html[data-theme="light"] #app{background:#eef3fa;}
 
-/* ===== 阶段背景层 ===== */
 .stage-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
 .stage-layer::after{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -48,7 +47,6 @@ html[data-theme="light"] .stage-layer::after{
   100%{background-position:0% 50%;}
 }
 
-/* ===== 屏幕 ===== */
 .screen{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;}
 .screen.hidden{display:none;}
 
@@ -57,7 +55,6 @@ html[data-theme="light"] .stage-layer::after{
   padding:calc(14px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
 }
 
-/* ===== 顶栏 ===== */
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex:0 0 auto;}
 .brand-top{display:flex;align-items:center;gap:9px;}
 .brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.26em;color:#fff;}
@@ -105,7 +102,6 @@ html[data-theme="light"] .brand span{color:rgba(20,35,60,.4);}
 .btn.wide{width:100%;padding:15px 0;border-radius:16px;letter-spacing:.22em;font-size:14px;}
 .btn.ghost{background:#000;color:rgba(255,255,255,.52);}
 
-/* ===== 关卡树（可滚动） ===== */
 .tree{
   position:relative;flex:1 1 auto;min-height:0;
   margin-top:8px;overflow-y:auto;overflow-x:hidden;
@@ -162,7 +158,6 @@ html[data-theme="light"] .vine-front{stroke:#a8bdd4;}
 .flower[data-state="current"] .num.d3{font-size:12px;}
 .flower[data-state="current"] .num.d4{font-size:10px;}
 
-/* 挑战关标识（放最后以覆盖） */
 .flower[data-ch="1"] .core{fill:#8f3a3a;}
 
 html[data-theme="light"] .flower[data-state="locked"] .petal{fill:#b9c8dc;}
@@ -176,7 +171,6 @@ html[data-theme="light"] .flower[data-state="current"] .core{fill:#ffffff;}
 html[data-theme="light"] .flower[data-state="current"] .num{color:#3a1f26;}
 html[data-theme="light"] .flower[data-ch="1"] .core{fill:#c07a7a;}
 
-/* ===== 底部：商城 + 无尽模式 ===== */
 .bottom-bar{
   flex:0 0 auto;display:flex;gap:8px;align-items:stretch;
   padding-top:8px;position:relative;z-index:3;
@@ -217,7 +211,6 @@ html[data-theme="light"] .flower[data-ch="1"] .core{fill:#c07a7a;}
   72%{transform:translateX(4px);}
 }
 
-/* ===== 游戏界面 ===== */
 #game{
   padding:calc(12px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
   overflow:hidden;gap:8px;
@@ -318,6 +311,14 @@ html[data-theme="light"] #board::before{
     rgba(205,40,40,0) 100%);
   animation-duration:.72s;
 }
+.wave.blue{
+  background:radial-gradient(circle,
+    rgba(180,225,255,0) 32%,
+    rgba(150,212,250,.55) 52%,
+    rgba(105,180,235,.22) 72%,
+    rgba(105,180,235,0) 100%);
+  animation-duration:.66s;
+}
 @keyframes waveOut{
   0%{transform:scale(.12);opacity:1;}
   65%{opacity:.75;}
@@ -358,17 +359,17 @@ html[data-theme="light"] #board::before{
   100%{opacity:0;transform:translate(-50%,-88%) scale(1);}
 }
 
-.item-bar{flex:0 0 auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-top:6px;}
+.item-bar{flex:0 0 auto;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding-top:6px;}
 .item-btn{
-  position:relative;display:flex;align-items:center;gap:7px;
-  background:#000;color:#fff;border:0;outline:0;border-radius:14px;
-  padding:9px 13px;font-family:inherit;font-size:10px;letter-spacing:.08em;
+  position:relative;display:flex;align-items:center;gap:5px;
+  background:#000;color:#fff;border:0;outline:0;border-radius:13px;
+  padding:8px 10px;font-family:inherit;font-size:9px;letter-spacing:.04em;
   cursor:pointer;touch-action:manipulation;
   transition:transform .15s ease,opacity .2s ease;
 }
 .item-btn:active{transform:scale(.96);}
 .item-btn.off{opacity:.34;}
-.item-ic{width:24px;height:24px;border-radius:50%;display:block;flex:0 0 auto;position:relative;}
+.item-ic{width:22px;height:22px;border-radius:50%;display:block;flex:0 0 auto;position:relative;}
 .shop-ic{width:34px;height:34px;border-radius:50%;display:block;flex:0 0 auto;position:relative;}
 
 .ic-bomb{background:#3b4a5d;}
@@ -376,7 +377,12 @@ html[data-theme="light"] #board::before{
   content:"";position:absolute;left:50%;top:-3px;width:6px;height:9px;
   background:#7d8da2;transform:translateX(-50%);border-radius:2px;
 }
-.ic-rain{background:conic-gradient(#c9736f,#c6b177,#7cae92,#7d9fc6,#9a8ec2,#c493b0,#c9736f);}
+.ic-rain{background:conic-gradient(#c9736f,#e0c65f,#7cae92,#7d9fc6,#9a8ec2,#c493b0,#c9736f);}
+.ic-volt{background:#8ec6e8;}
+.ic-volt::after{
+  content:"";position:absolute;inset:0;background:#f4fbff;
+  clip-path:polygon(57% 10%, 32% 54%, 47% 54%, 41% 90%, 70% 44%, 53% 44%);
+}
 .ic-nuke{background:#2b2f3c;}
 .ic-nuke::before{
   content:"";position:absolute;inset:13%;border-radius:50%;
@@ -387,13 +393,12 @@ html[data-theme="light"] #board::before{
 }
 
 .item-cnt{
-  position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;
-  border-radius:9px;background:#fff;color:#000;font-size:10px;font-weight:700;
+  position:absolute;right:-4px;bottom:-4px;min-width:16px;height:16px;
+  border-radius:8px;background:#fff;color:#000;font-size:9px;font-weight:700;
   display:flex;align-items:center;justify-content:center;padding:0 4px;
   font-variant-numeric:tabular-nums;
 }
 
-/* ===== 弹窗 ===== */
 .modal-layer{
   position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
   padding:24px;background:rgba(3,7,15,.9);
@@ -497,7 +502,6 @@ html[data-theme="light"] .notice-d{color:rgba(20,35,60,.38);}
 .notice-ul li{font-size:11px;line-height:1.62;color:rgba(255,255,255,.55);}
 html[data-theme="light"] .notice-ul li{color:rgba(20,35,60,.6);}
 
-/* ===== 设置面板 ===== */
 .set-row{
   display:flex;align-items:center;justify-content:space-between;
   gap:12px;padding:13px 0;
@@ -545,7 +549,6 @@ html[data-theme="light"] .vol-slider::-moz-range-track{background:rgba(20,35,60,
 .vol-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;}
 html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
-/* ===== Toast ===== */
 .toast{
   position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));
   transform:translate(-50%,12px);background:#000;color:#fff;
@@ -562,7 +565,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   <div class="stage-layer" id="stageLayer"></div>
 
-  <!-- ============ 主界面 ============ -->
   <section class="screen" id="home">
     <header class="topbar">
       <div class="brand">
@@ -582,7 +584,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     <div class="tool-row">
       <button class="chip-btn" id="accBtn" type="button">登录/注册</button>
       <button class="chip-btn" id="noticeBtn" type="button">
-        <span class="nv" id="verChip">v1.1.5</span>
+        <span class="nv" id="verChip">v1.1.6</span>
         <span>公告</span>
       </button>
     </div>
@@ -601,7 +603,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </section>
 
-  <!-- ============ 游戏界面 ============ -->
   <section class="screen hidden" id="game">
     <div class="game-top">
       <button class="icon-btn" id="quitBtn" type="button">退出</button>
@@ -638,6 +639,11 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         <span>彩虹球</span>
         <span class="item-cnt" id="cntRain">0</span>
       </button>
+      <button class="item-btn" data-item="lightning" type="button">
+        <span class="item-ic ic-volt"></span>
+        <span>电光球</span>
+        <span class="item-cnt" id="cntVolt">0</span>
+      </button>
       <button class="item-btn" data-item="nuke" type="button">
         <span class="item-ic ic-nuke"></span>
         <span>核弹</span>
@@ -646,7 +652,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </section>
 
-  <!-- ============ 关卡栏 ============ -->
   <div class="modal-layer" id="levelModal">
     <div class="panel">
       <div class="panel-tag" id="levelTag">区域 1 · 主线关卡</div>
@@ -663,7 +668,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 无尽模式栏 ============ -->
   <div class="modal-layer" id="endlessModal">
     <div class="panel">
       <div class="panel-tag">无尽模式</div>
@@ -680,7 +684,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 过关提示栏 ============ -->
   <div class="modal-layer" id="passModal">
     <div class="panel pass-panel">
       <div class="pass-badge">CLEAR</div>
@@ -694,7 +697,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 道具商城 ============ -->
   <div class="modal-layer" id="shopModal">
     <div class="panel">
       <div class="panel-tag">道具商城</div>
@@ -719,6 +721,15 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
           <button class="buy-btn" data-buy="rainbow" type="button">300</button>
         </div>
         <div class="shop-item">
+          <span class="shop-ic ic-volt"></span>
+          <div class="shop-meta">
+            <b>电光球</b>
+            <span>棋盘随机位置生成 · 点击清除 24 个元素</span>
+            <span class="shop-have" id="haveVolt">持有 0</span>
+          </div>
+          <button class="buy-btn" data-buy="lightning" type="button">540</button>
+        </div>
+        <div class="shop-item">
           <span class="shop-ic ic-nuke"></span>
           <div class="shop-meta">
             <b>核弹</b>
@@ -735,7 +746,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 账号 ============ -->
   <div class="modal-layer" id="accModal">
     <div class="panel">
       <div class="panel-tag">账号</div>
@@ -776,7 +786,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 设置 ============ -->
   <div class="modal-layer" id="setModal">
     <div class="panel">
       <div class="panel-tag">设置</div>
@@ -805,7 +814,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     </div>
   </div>
 
-  <!-- ============ 公告 ============ -->
   <div class="modal-layer" id="noticeModal">
     <div class="panel">
       <div class="panel-tag">更新公告</div>
@@ -827,7 +835,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   /* ================= 常量 ================= */
   var ROWS = 13;
   var COLS = 11;
-  var BOMB = 7;
+
+  /* 普通元素 0~5；特殊元素从 6 开始 */
+  var BOMB = 6;
+  var LIGHTNING = 7;
   var RAINBOW = 8;
   var NUKE = 9;
 
@@ -842,14 +853,14 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHALLENGE_BOMB_MAX = 6;
 
+  /* 六种普通元素：橙块已移除，黄块提亮 */
   var TYPES = [
-    { shape: 'rect',     color: '#c9736f' },
-    { shape: 'rect',     color: '#c6b177' },
-    { shape: 'rect',     color: '#c79269' },
-    { shape: 'circle',   color: '#7cae92' },
-    { shape: 'heart',    color: '#9a8ec2' },
-    { shape: 'heart',    color: '#c493b0' },
-    { shape: 'triangle', color: '#7d9fc6' }
+    { shape: 'rect',     color: '#c9736f' }, // 红方块
+    { shape: 'rect',     color: '#e2c862' }, // 黄方块（提亮）
+    { shape: 'circle',   color: '#7cae92' }, // 绿圆
+    { shape: 'heart',    color: '#9a8ec2' }, // 紫心
+    { shape: 'heart',    color: '#c493b0' }, // 粉心
+    { shape: 'triangle', color: '#7d9fc6' }  // 蓝三角
   ];
 
   var LEVEL_POOL = [350, 500, 650, 720, 780, 845, 920, 970, 1160, 1270, 1300, 1400, 1500, 1600, 1700];
@@ -860,11 +871,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var UKEY = 'deepblue.match3.v4.users';
   var SKEY = 'deepblue.match3.v4.session';
   var SETKEY = 'deepblue.match3.v4.settings';
-  var VERSION = '1.1.5';
+  var VERSION = '1.1.6';
 
-  var PRICE = { bomb: 150, rainbow: 300, nuke: 1150 };
+  var PRICE = { bomb: 150, rainbow: 300, lightning: 540, nuke: 1150 };
 
-  /* 阶段背景色 */
   var STAGES = [
     { max: 150,  name: '深蓝', dark: ['#1a3a68', '#071429', '#03070f'], light: ['#cfe0f5', '#e8f1fb', '#f5f9fe'] },
     { max: 450,  name: '深紫', dark: ['#2e2258', '#120b2a', '#06030f'], light: ['#ded3f5', '#efe8fb', '#f8f4fe'] },
@@ -876,17 +886,28 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHANGELOG = [
     {
-      v: '1.1.5',
+      v: '1.1.6',
       date: '本次更新',
+      items: [
+        '删除橙色方块，棋盘普通元素调整为 6 种',
+        '黄色方块亮度提升，更容易与红色方块区分',
+        '新增道具「电光球」：2×2 方形 / 2×3 长方形同色合成',
+        '电光球点击可消除棋盘 24 个随机位置元素',
+        '电光球特效沿用彩虹球波纹，颜色改为浅蓝',
+        '道具商城新增电光球，售价 540 积分',
+        '电光球数量与使用次数一并写入云存档'
+      ]
+    },
+    {
+      v: '1.1.5',
+      date: '历史版本',
       items: [
         '道具商城按钮移至主界面下方，与无尽模式横列排版',
         '道具商城改为主线第 69 关解锁',
-        '新增挑战关卡：每 5 关一关（第 5、10、15… 关）',
-        '挑战关目标从 2550~3450 八档数值随机抽取',
-        '挑战关每局炸弹限用 6 个，超出后新生成的炸弹以红色波纹消失',
-        '新增设置界面：浅色模式 / 深色模式开关、音效音量滑块',
-        '关卡树背景随阶段变化：深蓝 → 深紫 → 深橙 → 深绿 → 深红 → 炫彩',
-        '关卡目标与挑战目标一并写入云存档'
+        '新增挑战关卡：每 5 关一关，目标 2550~3450 随机',
+        '挑战关每局炸弹限用 6 个，超出后以红色波纹消失',
+        '新增设置界面：浅色 / 深色模式、音效音量滑块',
+        '关卡树背景随阶段变化：深蓝 → 深紫 → 深橙 → 深绿 → 深红 → 炫彩'
       ]
     },
     {
@@ -895,41 +916,28 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       items: [
         '无尽模式按钮移至主界面下方',
         '关卡树改为每 15 关一个区域，逐区向上生长',
-        '每通过 15 关解锁新区域，奖励彩虹球 ×3',
-        '主线目标改为 350~1700 十五档数值随机生成'
+        '每通过 15 关解锁新区域，奖励彩虹球 ×3'
       ]
     },
     {
       v: '1.1.3',
       date: '历史版本',
-      items: [
-        '无尽模式每关目标改为 1000~2800 分随机生成'
-      ]
+      items: ['无尽模式每关目标改为 1000~2800 分随机生成']
     },
     {
       v: '1.1.2',
       date: '历史版本',
-      items: [
-        '修复音效不播放的问题',
-        '重建音频引擎：多手势解锁 + 挂起时排队补发'
-      ]
+      items: ['修复音效不播放的问题', '重建音频引擎：多手势解锁 + 挂起时排队补发']
     },
     {
       v: '1.1.1',
       date: '历史版本',
-      items: [
-        '移除炫彩元素，恢复纯色三消元素',
-        '新增道具「核弹」：商城 1150 积分购买'
-      ]
+      items: ['移除炫彩元素，恢复纯色三消元素', '新增道具「核弹」：商城 1150 积分购买']
     },
     {
       v: '1.0',
       date: '初始版本',
-      items: [
-        '闯关关卡，逐关解锁',
-        '通关第 10 关解锁无尽模式',
-        '棋盘 11 × 13，七种元素三消玩法'
-      ]
+      items: ['闯关关卡，逐关解锁', '通关第 10 关解锁无尽模式', '棋盘 11 × 13，三消玩法']
     }
   ];
 
@@ -945,7 +953,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     mode: 'level',
     level: 1,
     gen: 0,
-    itemUse: { bomb: 0, rainbow: 0, nuke: 0 },
+    itemUse: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
     isChallenge: false,
     bombUsed: 0
   };
@@ -953,7 +961,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var SAVE = {
     progress: 0,
     total: 0,
-    items: { bomb: 0, rainbow: 0, nuke: 0 },
+    items: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
     endlessLevel: 1,
     endlessTarget: 0,
     targets: {}
@@ -1150,6 +1158,17 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         noiseBurst(c, 0.2, 0.05, 2600, 0.05);
       });
     },
+    lightning: function () {
+      playSfx(function (c) {
+        tone(c, 1250, 0.09, 'sawtooth', 0.045, 2300);
+        tone(c, 1900, 0.07, 'square', 0.028, 2900, 0.05);
+        noiseBurst(c, 0.15, 0.06, 4200, 0.02);
+        var seq = [900, 1120, 1360, 1640, 1980];
+        for (var i = 0; i < seq.length; i++) {
+          tone(c, seq[i], 0.1, 'sine', 0.05, seq[i] * 1.03, 0.05 + i * 0.05);
+        }
+      });
+    },
     nuke: function () {
       playSfx(function (c) {
         tone(c, 230, 0.24, 'sawtooth', 0.04, 940);
@@ -1220,6 +1239,11 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
              '<circle cx="50" cy="55" r="20" fill="#1a2330"/>' +
              '<rect x="44" y="8" width="12" height="20" rx="6" fill="#7d8da2"/>';
     }
+    if (type === LIGHTNING) {
+      return '<circle cx="50" cy="50" r="40" fill="#8ec6e8"/>' +
+             '<circle cx="50" cy="50" r="27" fill="#a8d7f2"/>' +
+             '<path d="M57 13 L32 54 L47 54 L41 89 L70 44 L53 44 Z" fill="#f6fcff"/>';
+    }
     if (type === RAINBOW) {
       return '<circle cx="50" cy="50" r="38" fill="#8a97a9"/>' +
              '<path d="M50 12 A38 38 0 0 1 88 50 L50 50 Z" fill="#c98681"/>' +
@@ -1239,6 +1263,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
              '<circle cx="50" cy="50" r="7" fill="#c9534e"/>';
     }
     var t = TYPES[type];
+    if (!t) return '';
     var c = t.color;
     if (t.shape === 'rect') {
       return '<rect x="9" y="9" width="82" height="82" rx="10" fill="' + c + '"/>';
@@ -1320,7 +1345,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     return {
       progress: 0,
       total: 0,
-      items: { bomb: 0, rainbow: 0, nuke: 0 },
+      items: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
       endlessLevel: 1,
       endlessTarget: 0,
       targets: {}
@@ -1339,6 +1364,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       if (data.items) {
         s.items.bomb = Math.max(0, data.items.bomb | 0);
         s.items.rainbow = Math.max(0, data.items.rainbow | 0);
+        s.items.lightning = Math.max(0, data.items.lightning | 0);
         s.items.nuke = Math.max(0, data.items.nuke | 0);
       }
 
@@ -1727,6 +1753,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     $('#shopBalance').textContent = SAVE.total.toLocaleString('en-US');
     $('#haveBomb').textContent = '持有 ' + (SAVE.items.bomb || 0);
     $('#haveRain').textContent = '持有 ' + (SAVE.items.rainbow || 0);
+    $('#haveVolt').textContent = '持有 ' + (SAVE.items.lightning || 0);
     $('#haveNuke').textContent = '持有 ' + (SAVE.items.nuke || 0);
   }
 
@@ -1758,7 +1785,9 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     syncShopUI();
     SFX.buy();
 
-    var name = kind === 'bomb' ? '炸弹' : (kind === 'rainbow' ? '彩虹球' : '核弹');
+    var name = kind === 'bomb' ? '炸弹'
+             : kind === 'rainbow' ? '彩虹球'
+             : kind === 'lightning' ? '电光球' : '核弹';
     toast('购买成功 · ' + name + ' ×3');
   }
 
@@ -1978,7 +2007,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     });
   }
 
-  /* ================= 匹配 ================= */
+  /* ================= 匹配分析 ================= */
   function analyzeBoard() {
     var hRuns = [];
     var vRuns = [];
@@ -1988,7 +2017,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       c = 0;
       while (c < COLS) {
         var t0 = G.grid[r][c];
-        if (!t0 || t0.type >= 7) { c++; continue; }
+        if (!t0 || t0.type >= BOMB) { c++; continue; }
         var cEnd = c + 1;
         while (cEnd < COLS) {
           var t1 = G.grid[r][cEnd];
@@ -2005,7 +2034,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       r = 0;
       while (r < ROWS) {
         var s0 = G.grid[r][c];
-        if (!s0 || s0.type >= 7) { r++; continue; }
+        if (!s0 || s0.type >= BOMB) { r++; continue; }
         var rEnd = r + 1;
         while (rEnd < ROWS) {
           var s1 = G.grid[rEnd][c];
@@ -2035,6 +2064,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var used = {};
     var allRuns = hRuns.concat(vRuns);
 
+    /* 五连直线 → 彩虹球 */
     for (var a = 0; a < allRuns.length; a++) {
       var run = allRuns[a];
       if (run.len < 5) continue;
@@ -2052,6 +2082,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       specials.push({ r: rr, c: cc, kind: 'rainbow' });
     }
 
+    /* T / 十字交叉 → 炸弹 */
     for (var m = 0; m < hRuns.length; m++) {
       for (var n = 0; n < vRuns.length; n++) {
         var h = hRuns[m];
@@ -2065,6 +2096,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       }
     }
 
+    /* 四连额外概率生成炸弹 */
     for (var q = 0; q < allRuns.length; q++) {
       var rn = allRuns[q];
       if (rn.len !== 4) continue;
@@ -2081,6 +2113,44 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       if (used[kk]) continue;
       used[kk] = 1;
       specials.push({ r: br, c: bc, kind: 'bomb' });
+    }
+
+    /* 2×2 方形 / 2×3 长方形 → 电光球 */
+    var rectShapes = [[2, 3], [3, 2], [2, 2]];
+    for (var ry = 0; ry < ROWS; ry++) {
+      for (var rx = 0; rx < COLS; rx++) {
+        var base = G.grid[ry][rx];
+        if (!base || base.type >= BOMB) continue;
+        var kb2 = ry * COLS + rx;
+        if (!mark[kb2] || used[kb2]) continue;
+        var tp = base.type;
+
+        for (var si = 0; si < rectShapes.length; si++) {
+          var hh = rectShapes[si][0];
+          var ww = rectShapes[si][1];
+          if (ry + hh > ROWS || rx + ww > COLS) continue;
+
+          var ok = true;
+          var conflict = false;
+          for (var yy = ry; yy < ry + hh && ok; yy++) {
+            for (var xx = rx; xx < rx + ww; xx++) {
+              var g2 = G.grid[yy][xx];
+              var k2 = yy * COLS + xx;
+              if (!g2 || g2.type !== tp || !mark[k2]) { ok = false; break; }
+              if (used[k2]) { conflict = true; break; }
+            }
+          }
+          if (!ok || conflict) continue;
+
+          var cr = ry + Math.floor((hh - 1) / 2);
+          var cx = rx + Math.floor((ww - 1) / 2);
+          for (var yy2 = ry; yy2 < ry + hh; yy2++) {
+            for (var xx2 = rx; xx2 < rx + ww; xx2++) used[yy2 * COLS + xx2] = 1;
+          }
+          specials.push({ r: cr, c: cx, kind: 'lightning' });
+          break;
+        }
+      }
     }
 
     return { cells: cells, specials: specials };
@@ -2117,7 +2187,9 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   function upgradeTile(t, kind) {
     if (!t) return;
-    t.type = kind === 'bomb' ? BOMB : (kind === 'rainbow' ? RAINBOW : NUKE);
+    t.type = kind === 'bomb' ? BOMB
+           : kind === 'rainbow' ? RAINBOW
+           : kind === 'lightning' ? LIGHTNING : NUKE;
     t.inner.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
       shapeMarkup(t.type) + '</svg>';
     t.inner.classList.remove('pop');
@@ -2184,10 +2256,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     el.classList.add('show');
   }
 
-  function spawnWaveAt(r, c, diameter, big, red) {
+  function spawnWaveAt(r, c, diameter, big, variant) {
     if (!G.cell) return;
     var el = document.createElement('div');
-    el.className = 'wave' + (big ? ' big' : '') + (red ? ' red' : '');
+    el.className = 'wave' + (big ? ' big' : '') + (variant ? ' ' + variant : '');
     el.style.width = diameter + 'px';
     el.style.height = diameter + 'px';
     el.style.left = (c * G.cell + G.cell / 2 - diameter / 2) + 'px';
@@ -2244,7 +2316,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
         if (voids.length) {
           for (var v = 0; v < voids.length; v++) {
-            spawnWaveAt(voids[v].r, voids[v].c, G.cell * 2.1, false, true);
+            spawnWaveAt(voids[v].r, voids[v].c, G.cell * 2.1, false, 'red');
           }
           SFX.voidbomb();
         }
@@ -2329,13 +2401,12 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   function activateBomb(t) {
     if (!G.running || G.busy) return;
 
-    /* 挑战关炸弹用尽：直接消失 */
     if (bombOutOfFuel()) {
       G.busy = true;
       var g0 = G.gen;
       clearSelection();
       SFX.voidbomb();
-      spawnWaveAt(t.r, t.c, G.cell * 2.1, false, true);
+      spawnWaveAt(t.r, t.c, G.cell * 2.1, false, 'red');
       clearTileAt(t.r, t.c);
       toast('炸弹已用尽 ' + CHALLENGE_BOMB_MAX + ' 次');
       settleAfterClear(g0, 260);
@@ -2408,6 +2479,42 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     settleAfterClear(gen, picks.length * 26 + 360);
   }
 
+  /* ================= 电光球 ================= */
+  function activateLightning(t) {
+    if (!G.running || G.busy) return;
+    G.busy = true;
+    var gen = G.gen;
+
+    SFX.lightning();
+
+    var pool = [];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        if (G.grid[r][c] && !(r === t.r && c === t.c)) pool.push(r * COLS + c);
+      }
+    }
+    shuffleArr(pool);
+
+    var picks = pool.slice(0, 24);
+    picks.push(t.r * COLS + t.c);
+
+    for (var k = 0; k < picks.length; k++) {
+      var key = picks[k];
+      var rr = Math.floor(key / COLS);
+      var cc = key % COLS;
+      if (!G.grid[rr][cc]) continue;
+      clearTileAt(rr, cc);
+      (function (wr, wc, idx) {
+        setTimeout(function () {
+          spawnWaveAt(wr, wc, G.cell * 1.7, false, 'blue');
+        }, idx * 20);
+      })(rr, cc, k);
+    }
+
+    addScore(picks.length * 16);
+    settleAfterClear(gen, picks.length * 20 + 380);
+  }
+
   /* ================= 核弹 ================= */
   function flashNuke() {
     var app = document.getElementById('app');
@@ -2473,13 +2580,16 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
     $('#cntBomb').textContent = SAVE.items.bomb || 0;
     $('#cntRain').textContent = SAVE.items.rainbow || 0;
+    $('#cntVolt').textContent = SAVE.items.lightning || 0;
     $('#cntNuke').textContent = SAVE.items.nuke || 0;
 
     var bb = document.querySelector('.item-btn[data-item="bomb"]');
     var br = document.querySelector('.item-btn[data-item="rainbow"]');
+    var bl = document.querySelector('.item-btn[data-item="lightning"]');
     var bn = document.querySelector('.item-btn[data-item="nuke"]');
     if (bb) bb.classList.toggle('off', (SAVE.items.bomb || 0) <= 0 || G.itemUse.bomb >= 3);
     if (br) br.classList.toggle('off', (SAVE.items.rainbow || 0) <= 0 || G.itemUse.rainbow >= 3);
+    if (bl) bl.classList.toggle('off', (SAVE.items.lightning || 0) <= 0 || G.itemUse.lightning >= 3);
     if (bn) bn.classList.toggle('off', (SAVE.items.nuke || 0) <= 0 || G.itemUse.nuke >= 3);
   }
 
@@ -2504,19 +2614,20 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
     var rr = pos[0], cc = pos[1];
 
-    /* 挑战关炸弹用尽：生成即消失 */
     if (kind === 'bomb' && bombOutOfFuel()) {
       SAVE.items.bomb = have - 1;
       G.itemUse.bomb++;
       persist();
       updateItemBar();
       SFX.voidbomb();
-      spawnWaveAt(rr, cc, G.cell * 2.1, false, true);
+      spawnWaveAt(rr, cc, G.cell * 2.1, false, 'red');
       toast('挑战关炸弹已用尽 ' + CHALLENGE_BOMB_MAX + ' 次');
       return;
     }
 
-    var type = kind === 'bomb' ? BOMB : (kind === 'rainbow' ? RAINBOW : NUKE);
+    var type = kind === 'bomb' ? BOMB
+             : kind === 'rainbow' ? RAINBOW
+             : kind === 'lightning' ? LIGHTNING : NUKE;
     var t = G.grid[rr][cc];
 
     if (!t) {
@@ -2535,6 +2646,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
     if (kind === 'bomb') toast('炸弹已放置，点击引爆');
     else if (kind === 'rainbow') toast('彩虹球已放置，点击消除');
+    else if (kind === 'lightning') toast('电光球已放置，点击电击');
     else toast('核弹已放置，点击引爆');
   }
 
@@ -2548,14 +2660,19 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       activateNuke(t);
       return;
     }
-    if (t.type === BOMB) {
+    if (t.type === LIGHTNING) {
       clearSelection();
-      activateBomb(t);
+      activateLightning(t);
       return;
     }
     if (t.type === RAINBOW) {
       clearSelection();
       activateRainbow(t);
+      return;
+    }
+    if (t.type === BOMB) {
+      clearSelection();
+      activateBomb(t);
       return;
     }
 
@@ -2660,7 +2777,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     G.running = true;
     G.busy = false;
     G.gen++;
-    G.itemUse = { bomb: 0, rainbow: 0, nuke: 0 };
+    G.itemUse = { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 };
     G.isChallenge = challenge;
     G.bombUsed = 0;
     clearSelection();
@@ -2695,7 +2812,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     G.gen++;
     G.score = 0;
     G.busy = false;
-    G.itemUse = { bomb: 0, rainbow: 0, nuke: 0 };
+    G.itemUse = { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 };
     G.bombUsed = 0;
     clearSelection();
     buildBoard();
@@ -2736,7 +2853,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       }
     }, true);
 
-    /* 阶段背景随滚动切换 */
     treeEl.addEventListener('scroll', function () {
       if (stageRaf) return;
       stageRaf = requestAnimationFrame(function () {
@@ -2818,7 +2934,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     });
     $('#accClose').addEventListener('click', function () { closeModal('accModal'); });
 
-    /* 设置 */
     $('#setBtn').addEventListener('click', function () {
       renderSetUI();
       openModal('setModal');
