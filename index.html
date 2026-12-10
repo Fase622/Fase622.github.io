@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050b16">
-<title>深海消消乐</title>
+<title>消消乐</title>
 <style>
 :root{
   --cell:36px;
@@ -71,7 +71,7 @@ html[data-theme="light"] .stage-layer::after{
 }
 
 /* ===== 顶栏 ===== */
-.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex:0 0 auto;}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex:0 0 auto;}
 .brand-col{display:flex;flex-direction:column;gap:9px;min-width:0;}
 .icon-row{display:flex;align-items:center;gap:8px;}
 
@@ -112,13 +112,34 @@ html[data-theme="light"] .stage-layer::after{
 }
 html[data-theme="light"] .brand-name{color:#121a26;}
 
+/* 右侧：试炼场 + 总分数 */
+.top-right{display:flex;align-items:stretch;gap:7px;flex:0 0 auto;}
+
+.trial-btn{
+  width:62px;flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:#000;color:#fff;
+  border:1px solid var(--line-strong);border-radius:14px;
+  padding:6px 3px;cursor:pointer;font-family:inherit;
+  touch-action:manipulation;
+  transition:transform .24s var(--spring),border-color .3s ease;
+  will-change:transform;
+}
+.trial-btn:hover{border-color:rgba(206,216,232,.4);}
+.trial-btn:active{transform:scale(.94);}
+.tb-main{font-size:10px;letter-spacing:.04em;font-weight:600;line-height:1.2;}
+.tb-sub{
+  font-size:8px;letter-spacing:.02em;color:rgba(255,255,255,.5);
+  line-height:1.2;font-variant-numeric:tabular-nums;
+}
+
 .score-strip{
-  min-width:130px;background:#000;
+  min-width:114px;background:#000;
   border:1px solid var(--line);
-  border-radius:16px;padding:9px 13px 10px;
+  border-radius:16px;padding:9px 12px 10px;
   transition:border-color .3s ease;
 }
-.score-strip .lbl{font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.5);}
+.score-strip .lbl{font-size:9px;letter-spacing:.28em;color:rgba(255,255,255,.5);}
 .score-strip .val{
   margin-top:3px;font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1;
   font-variant-numeric:tabular-nums;
@@ -309,7 +330,6 @@ html[data-theme="light"] .hud-bar i{background:#000;}
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 
-/* 棋盘圆角 6px */
 .board-frame{
   position:relative;padding:3px;border-radius:9px;
   background:#071021;
@@ -495,6 +515,18 @@ html[data-theme="light"] #board::before{
   transition:transform .3s var(--spring);
 }
 
+/* ===== 试炼场底部栏 ===== */
+.trial-bar{flex:0 0 auto;padding-top:8px;}
+.trial-ex-btn{
+  padding:12px 0;font-size:12px;letter-spacing:.16em;border-radius:13px;
+  gap:8px;
+}
+.trial-ex-btn .tb-pts{
+  font-size:10px;font-weight:400;letter-spacing:.04em;
+  color:rgba(255,255,255,.52);
+  font-variant-numeric:tabular-nums;
+}
+
 /* ===== 弹窗 ===== */
 .modal-layer{
   position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
@@ -624,7 +656,6 @@ html[data-theme="light"] .notice-d{color:rgba(20,35,60,.38);}
 .notice-ul li{font-size:11px;line-height:1.62;color:rgba(255,255,255,.55);}
 html[data-theme="light"] .notice-ul li{color:rgba(20,35,60,.6);}
 
-/* ===== 设置 ===== */
 .set-row{
   display:flex;align-items:center;justify-content:space-between;
   gap:12px;padding:13px 0;
@@ -674,7 +705,6 @@ html[data-theme="light"] .vol-slider::-moz-range-track{background:rgba(20,35,60,
 .vol-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;}
 html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
-/* ===== Toast ===== */
 .toast{
   position:absolute;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));
   transform:translate(-50%,14px) scale(.96);
@@ -686,6 +716,16 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   max-width:88vw;overflow:hidden;text-overflow:ellipsis;
 }
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
+
+@media (max-width: 352px){
+  .icon-chip{width:32px;height:32px;border-radius:11px;}
+  .icon-chip svg{width:15px;height:15px;}
+  .brand-name{font-size:12px;letter-spacing:.24em;}
+  .trial-btn{width:56px;padding:5px 2px;}
+  .tb-main{font-size:9px;}
+  .score-strip{min-width:100px;padding:8px 10px 9px;}
+  .score-strip .val{font-size:17px;}
+}
 
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
@@ -725,10 +765,17 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         <b class="brand-name">消消乐</b>
       </div>
 
-      <div class="score-strip">
-        <div class="lbl">总分数</div>
-        <div class="val" id="totalScore">0</div>
-        <div class="meter"><i id="totalMeter"></i></div>
+      <div class="top-right">
+        <button class="trial-btn" id="trialBtn" type="button" aria-label="进入试炼场">
+          <span class="tb-main">试炼场</span>
+          <span class="tb-sub" id="trialSub">0 分</span>
+        </button>
+
+        <div class="score-strip">
+          <div class="lbl">总分数</div>
+          <div class="val" id="totalScore">0</div>
+          <div class="meter"><i id="totalMeter"></i></div>
+        </div>
       </div>
     </header>
 
@@ -790,6 +837,13 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         <span class="item-cnt" id="cntNuke">0</span>
       </button>
     </div>
+
+    <div class="trial-bar hidden" id="trialBar">
+      <button class="btn wide trial-ex-btn" id="exBtn" type="button">
+        试炼分兑换商店
+        <span class="tb-pts" id="exBtnPts">0 分</span>
+      </button>
+    </div>
   </section>
 
   <!-- ============ 关卡栏 ============ -->
@@ -822,6 +876,25 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       <div class="panel-actions">
         <button class="btn wide" id="endlessStart" type="button">开始闯关</button>
         <button class="btn wide ghost" id="endlessCancel" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 试炼分兑换商店 ============ -->
+  <div class="modal-layer" id="exModal">
+    <div class="panel">
+      <div class="panel-tag">试炼分兑换</div>
+      <h2 class="panel-title">兑换总分</h2>
+      <div class="goal">
+        <div class="goal-row"><span>试炼分</span><b id="exTrial">0</b></div>
+        <div class="goal-bar"><i id="exBar"></i></div>
+        <div class="goal-hint" id="exHint">7 试炼分可兑换 1 总分</div>
+      </div>
+      <div class="shop-balance"><span>可兑换总分</span><b id="exable">0</b></div>
+      <div class="panel-actions">
+        <button class="btn wide" id="exOne" type="button">兑换 1 总分</button>
+        <button class="btn wide" id="exAll" type="button">全部兑换</button>
+        <button class="btn wide ghost" id="exClose" type="button">关闭</button>
       </div>
     </div>
   </div>
@@ -963,7 +1036,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   <!-- ============ 公告 ============ -->
   <div class="modal-layer" id="noticeModal">
     <div class="panel">
-      <div class="panel-tag">更新公告 · <span id="verChip">v1.1.8</span></div>
+      <div class="panel-tag">更新公告 · <span id="verChip">v1.1.9</span></div>
       <h2 class="panel-title">版本记录</h2>
       <div class="notice-list" id="noticeList"></div>
       <div class="panel-actions">
@@ -1000,6 +1073,9 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHALLENGE_BOMB_MAX = 6;
 
+  /* 试炼分兑换比例 */
+  var EX_RATE = 7;
+
   var TYPES = [
     { shape: 'rect',     color: '#c9736f' },
     { shape: 'rect',     color: '#e2c862' },
@@ -1017,7 +1093,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var UKEY = 'deepblue.match3.v4.users';
   var SKEY = 'deepblue.match3.v4.session';
   var SETKEY = 'deepblue.match3.v4.settings';
-  var VERSION = '1.1.8';
+  var VERSION = '1.1.9';
 
   var PRICE = { bomb: 150, rainbow: 300, lightning: 540, nuke: 1150 };
 
@@ -1032,16 +1108,27 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   var CHANGELOG = [
     {
-      v: '1.1.8',
+      v: '1.1.9',
       date: '本次更新',
       items: [
+        '总分数栏左侧新增「试炼场」入口按钮',
+        '试炼场无目标分数，可无限游玩、随时退出',
+        '试炼场内道具不消耗库存，也没有每关使用次数上限',
+        '试炼分独立结算，7 试炼分可兑换 1 总分',
+        '试炼场界面下方新增「试炼分兑换商店」按钮',
+        '试炼分余额写入云存档，兑换后总分数即时同步',
+        '兑换面板显示距下一档兑换的进度'
+      ]
+    },
+    {
+      v: '1.1.8',
+      date: '历史版本',
+      items: [
         '道具栏改为纯图标按钮，移除按钮内文字',
-        '设置 / 账号 / 公告合并为左上角图标组，使用对应图标',
-        '移除主界面 “DEEP BLUE” 副标题文字',
-        '所有按钮与栏新增高级浅灰色描边',
-        '棋盘圆角调整为 6px，边框更利落',
-        '全面重做交互动画：统一缓动曲线，按压、弹出、滑入更丝滑',
-        '面板开合、道具角标、进度条过渡同步优化'
+        '设置 / 账号 / 公告合并为左上角图标组',
+        '移除 “DEEP BLUE” 副标题文字',
+        '所有按钮与栏新增浅灰色描边',
+        '棋盘圆角调整为 6px，交互动画全面优化'
       ]
     },
     {
@@ -1049,8 +1136,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       date: '历史版本',
       items: [
         '修复电光球无法合成的 bug',
-        '电光球改为 2×2 正方形 / 2×3 长方形同色区域合成',
-        '合成后矩形区域参与消除，中心位置生成电光球'
+        '电光球改为 2×2 正方形 / 2×3 长方形同色区域合成'
       ]
     },
     {
@@ -1059,8 +1145,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       items: [
         '删除橙色方块，普通元素调整为 6 种',
         '黄色方块亮度提升，更易辨认',
-        '新增道具「电光球」：点击消除 24 个随机元素，浅蓝波纹',
-        '道具商城新增电光球，售价 540 积分'
+        '新增道具「电光球」：点击消除 24 个随机元素，浅蓝波纹'
       ]
     },
     {
@@ -1071,8 +1156,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         '道具商城改为主线第 69 关解锁',
         '新增挑战关卡：每 5 关一关，目标 2550~3450 随机',
         '挑战关每局炸弹限用 6 个，超出后以红色波纹消失',
-        '新增设置界面：浅色 / 深色模式、音效音量滑块',
-        '关卡树背景随阶段变化：深蓝 → 深紫 → 深橙 → 深绿 → 深红 → 炫彩'
+        '新增设置界面与阶段背景变色'
       ]
     },
     {
@@ -1083,21 +1167,6 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         '关卡树改为每 15 关一个区域，逐区向上生长',
         '每通过 15 关解锁新区域，奖励彩虹球 ×3'
       ]
-    },
-    {
-      v: '1.1.3',
-      date: '历史版本',
-      items: ['无尽模式每关目标改为 1000~2800 分随机生成']
-    },
-    {
-      v: '1.1.2',
-      date: '历史版本',
-      items: ['修复音效不播放的问题', '重建音频引擎：多手势解锁 + 挂起时排队补发']
-    },
-    {
-      v: '1.1.1',
-      date: '历史版本',
-      items: ['移除炫彩元素，恢复纯色三消元素', '新增道具「核弹」：商城 1150 积分购买']
     },
     {
       v: '1.0',
@@ -1120,12 +1189,14 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     gen: 0,
     itemUse: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
     isChallenge: false,
-    bombUsed: 0
+    bombUsed: 0,
+    trial: false
   };
 
   var SAVE = {
     progress: 0,
     total: 0,
+    trial: 0,
     items: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
     endlessLevel: 1,
     endlessTarget: 0,
@@ -1140,6 +1211,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   var toastTimer = 0;
   var curStage = -1;
   var stageRaf = 0;
+  var trialPersistTimer = 0;
 
   var boardEl = document.getElementById('board');
   var boardArea = document.querySelector('.board-area');
@@ -1378,6 +1450,13 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         tone(c, 620, 0.08, 'sine', 0.1, 920);
         tone(c, 920, 0.12, 'sine', 0.08, 1240, 0.08);
       });
+    },
+    exchange: function () {
+      playSfx(function (c) {
+        tone(c, 700, 0.1, 'sine', 0.09, 1050);
+        tone(c, 1050, 0.12, 'sine', 0.08, 1400, 0.07);
+        tone(c, 1400, 0.16, 'sine', 0.06, 1750, 0.14);
+      });
     }
   };
 
@@ -1517,6 +1596,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     return {
       progress: 0,
       total: 0,
+      trial: 0,
       items: { bomb: 0, rainbow: 0, lightning: 0, nuke: 0 },
       endlessLevel: 1,
       endlessTarget: 0,
@@ -1530,6 +1610,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     if (data && typeof data === 'object') {
       s.progress = Math.max(0, Math.min(9999, data.progress | 0));
       s.total = Math.max(0, data.total | 0);
+      s.trial = Math.max(0, data.trial | 0);
       s.endlessLevel = Math.max(1, (data.endlessLevel | 0) || 1);
       s.endlessTarget = (data.endlessTarget | 0) || 0;
 
@@ -1588,6 +1669,13 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         localStorage.setItem(GKEY, JSON.stringify(SAVE));
       }
     } catch (e) {}
+  }
+
+  function queueTrialPersist() {
+    clearTimeout(trialPersistTimer);
+    trialPersistTimer = setTimeout(function () {
+      persist();
+    }, 700);
   }
 
   /* ================= 设置 ================= */
@@ -1836,6 +1924,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     $('#totalScore').textContent = SAVE.total.toLocaleString('en-US');
     var mod = SAVE.total % 5000;
     $('#totalMeter').style.width = ((mod / 5000) * 100).toFixed(1) + '%';
+    $('#trialSub').textContent = (SAVE.trial || 0) + ' 分';
   }
 
   function refreshHome() {
@@ -1918,6 +2007,46 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       Math.min(100, SAVE.endlessTarget / ENDLESS_MAX * 100).toFixed(1) + '%';
 
     openModal('endlessModal');
+  }
+
+  /* ================= 试炼分兑换 ================= */
+  function syncExUI() {
+    var t = SAVE.trial || 0;
+    var can = Math.floor(t / EX_RATE);
+    var rest = t % EX_RATE;
+
+    $('#exTrial').textContent = String(t);
+    $('#exBar').style.width = ((rest / EX_RATE) * 100).toFixed(1) + '%';
+    $('#exable').textContent = String(can);
+    $('#exHint').textContent = can > 0
+      ? ('7 试炼分 = 1 总分 · 当前可兑换 ' + can + ' 总分')
+      : ('还差 ' + (EX_RATE - rest) + ' 试炼分即可兑换 1 总分');
+
+    $('#exBtnPts').textContent = t + ' 分';
+    $('#exOne').disabled = can < 1;
+    $('#exAll').disabled = can < 1;
+  }
+
+  function openExchange() {
+    syncExUI();
+    openModal('exModal');
+  }
+
+  function doExchange(all) {
+    var t = SAVE.trial || 0;
+    var can = Math.floor(t / EX_RATE);
+    if (can < 1) { toast('试炼分不足，需 ' + EX_RATE + ' 分'); return; }
+
+    var cnt = all ? can : 1;
+    SAVE.trial = t - cnt * EX_RATE;
+    SAVE.total += cnt;
+
+    persist();
+    refreshScoreUI();
+    syncExUI();
+    updateHUD();
+    SFX.exchange();
+    toast('兑换成功 · 总分 +' + cnt);
   }
 
   /* ================= 商城 ================= */
@@ -2258,7 +2387,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var used = {};
     var allRuns = hRuns.concat(vRuns);
 
-    /* 1) 五连直线 → 彩虹球 */
+    /* 五连直线 → 彩虹球 */
     for (i = 0; i < allRuns.length; i++) {
       var run = allRuns[i];
       if (run.len < 5) continue;
@@ -2276,7 +2405,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       specials.push({ r: rr, c: cc, kind: 'rainbow' });
     }
 
-    /* 2) 2×2 正方形 / 2×3 长方形 → 电光球 */
+    /* 2×2 正方形 / 2×3 长方形 → 电光球 */
     if (trigger && trigger.length) {
       var shapes = [[2, 3], [3, 2], [2, 2]];
       for (var si = 0; si < shapes.length; si++) {
@@ -2317,7 +2446,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       }
     }
 
-    /* 3) T / 十字交叉 → 炸弹 */
+    /* T / 十字交叉 → 炸弹 */
     for (var m = 0; m < hRuns.length; m++) {
       for (var n = 0; n < vRuns.length; n++) {
         var h = hRuns[m];
@@ -2331,7 +2460,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       }
     }
 
-    /* 4) 四连 → 炸弹（概率） */
+    /* 四连 → 炸弹（概率） */
     for (var q = 0; q < allRuns.length; q++) {
       var rn = allRuns[q];
       if (rn.len !== 4) continue;
@@ -2434,10 +2563,26 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   /* ================= 分数 ================= */
   function addScore(v) {
     G.score += v;
+
+    if (G.mode === 'trial') {
+      SAVE.trial = (SAVE.trial || 0) + v;
+      queueTrialPersist();
+    }
+
     updateHUD();
   }
 
   function updateHUD() {
+    if (G.mode === 'trial') {
+      var rest = (SAVE.trial || 0) % EX_RATE;
+      $('#hudFill').style.width = ((rest / EX_RATE) * 100).toFixed(1) + '%';
+      $('#hudLeft').textContent = '本局 ' + G.score;
+      $('#hudRight').textContent = '试炼分 ' + (SAVE.trial || 0);
+      $('#gameSub').textContent = '无限游玩 · 无道具限制';
+      $('#exBtnPts').textContent = (SAVE.trial || 0) + ' 分';
+      return;
+    }
+
     var pct = G.target > 0 ? Math.min(100, (G.score / G.target) * 100) : 0;
     $('#hudFill').style.width = pct.toFixed(1) + '%';
     $('#hudLeft').textContent = '当前 ' + G.score;
@@ -2785,33 +2930,38 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
   function updateItemBar() {
     if (!$('#cntBomb')) return;
 
+    var trial = (G.mode === 'trial');
     var nb = SAVE.items.bomb || 0;
     var nr = SAVE.items.rainbow || 0;
     var nl = SAVE.items.lightning || 0;
     var nk = SAVE.items.nuke || 0;
 
-    $('#cntBomb').textContent = nb;
-    $('#cntRain').textContent = nr;
-    $('#cntVolt').textContent = nl;
-    $('#cntNuke').textContent = nk;
+    $('#cntBomb').textContent = trial ? '∞' : nb;
+    $('#cntRain').textContent = trial ? '∞' : nr;
+    $('#cntVolt').textContent = trial ? '∞' : nl;
+    $('#cntNuke').textContent = trial ? '∞' : nk;
 
     var bb = document.querySelector('.item-btn[data-item="bomb"]');
     var br = document.querySelector('.item-btn[data-item="rainbow"]');
     var bl = document.querySelector('.item-btn[data-item="lightning"]');
     var bn = document.querySelector('.item-btn[data-item="nuke"]');
-    if (bb) bb.classList.toggle('off', nb <= 0 || G.itemUse.bomb >= 3);
-    if (br) br.classList.toggle('off', nr <= 0 || G.itemUse.rainbow >= 3);
-    if (bl) bl.classList.toggle('off', nl <= 0 || G.itemUse.lightning >= 3);
-    if (bn) bn.classList.toggle('off', nk <= 0 || G.itemUse.nuke >= 3);
+    if (bb) bb.classList.toggle('off', !trial && (nb <= 0 || G.itemUse.bomb >= 3));
+    if (br) br.classList.toggle('off', !trial && (nr <= 0 || G.itemUse.rainbow >= 3));
+    if (bl) bl.classList.toggle('off', !trial && (nl <= 0 || G.itemUse.lightning >= 3));
+    if (bn) bn.classList.toggle('off', !trial && (nk <= 0 || G.itemUse.nuke >= 3));
   }
 
   function useItem(kind) {
     if (!G.running) { toast('请先开始闯关'); return; }
     if (G.busy) return;
 
+    var trial = (G.mode === 'trial');
     var have = SAVE.items[kind] || 0;
-    if (have <= 0) { toast('道具不足，请到商城购买'); return; }
-    if (G.itemUse[kind] >= 3) { toast('本关该道具已用完 3 次'); return; }
+
+    if (!trial) {
+      if (have <= 0) { toast('道具不足，请到商城购买'); return; }
+      if (G.itemUse[kind] >= 3) { toast('本关该道具已用完 3 次'); return; }
+    }
 
     var empties = [];
     for (var r = 0; r < ROWS; r++) {
@@ -2827,7 +2977,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var rr = pos[0], cc = pos[1];
 
     if (kind === 'bomb' && bombOutOfFuel()) {
-      SAVE.items.bomb = have - 1;
+      SAVE.items.bomb = Math.max(0, have - 1);
       G.itemUse.bomb++;
       persist();
       updateItemBar();
@@ -2850,9 +3000,11 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     }
     placeTile(t);
 
-    SAVE.items[kind] = have - 1;
-    G.itemUse[kind]++;
-    persist();
+    if (!trial) {
+      SAVE.items[kind] = Math.max(0, have - 1);
+      G.itemUse[kind]++;
+      persist();
+    }
     updateItemBar();
     SFX.item();
 
@@ -2911,6 +3063,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
 
   /* ================= 关卡流程 ================= */
   function maybeFinish() {
+    if (G.mode === 'trial') return;
     if (!G.running) return;
     if (G.score < G.target) return;
 
@@ -2983,6 +3136,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       : SAVE.endlessTarget;
 
     G.mode = mode;
+    G.trial = (mode === 'trial');
     G.level = level;
     G.target = target;
     G.score = 0;
@@ -3000,10 +3154,14 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var title;
     if (mode === 'level') {
       title = challenge ? '挑战 · 第 ' + level + ' 关' : '第 ' + level + ' 关';
-    } else {
+    } else if (mode === 'endless') {
       title = '无尽 · 第 ' + level + ' 关';
+    } else {
+      title = '试炼场';
     }
     $('#gameTitle').textContent = title;
+
+    $('#trialBar').classList.toggle('hidden', mode !== 'trial');
 
     showScreen('game');
     updateHUD();
@@ -3015,8 +3173,14 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
         buildBoard();
         updateHUD();
         updateItemBar();
+        syncExUI();
       });
     });
+  }
+
+  function startTrial() {
+    startGame('trial', 0);
+    toast('试炼场 · 无限游玩，道具不限次数');
   }
 
   function restartGame() {
@@ -3030,6 +3194,10 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     buildBoard();
     updateHUD();
     updateItemBar();
+
+    if (G.mode === 'trial') {
+      toast('棋盘已重置 · 试炼分已保留');
+    }
   }
 
   function goHome() {
@@ -3038,6 +3206,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     G.busy = false;
     G.isChallenge = false;
     G.bombUsed = 0;
+    G.trial = false;
     clearSelection();
 
     var tiles = boardEl.querySelectorAll('.tile');
@@ -3045,6 +3214,9 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     var waves = boardEl.querySelectorAll('.wave');
     for (var w = 0; w < waves.length; w++) waves[w].remove();
     G.grid = [];
+
+    persist();
+    $('#trialBar').classList.add('hidden');
 
     showScreen('home');
     refreshHome();
@@ -3060,7 +3232,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     document.addEventListener('pointerdown', function (e) {
       unlockAudio();
       var el = e.target;
-      if (el && el.closest && el.closest('.btn, .icon-btn, .icon-chip, .buy-btn, .item-btn, .bottom-btn, .switch')) {
+      if (el && el.closest && el.closest('.btn, .icon-btn, .icon-chip, .buy-btn, .item-btn, .bottom-btn, .switch, .trial-btn')) {
         SFX.button();
       }
     }, true);
@@ -3073,6 +3245,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       });
     }, { passive: true });
 
+    $('#trialBtn').addEventListener('click', startTrial);
     $('#endlessBtn').addEventListener('click', openEndlessPanel);
     $('#shopBtn').addEventListener('click', openShop);
 
@@ -3126,12 +3299,20 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       useItem(btn.dataset.item);
     });
 
+    /* 试炼分兑换 */
+    $('#exBtn').addEventListener('click', openExchange);
+    $('#exClose').addEventListener('click', function () { closeModal('exModal'); });
+    $('#exOne').addEventListener('click', function () { doExchange(false); });
+    $('#exAll').addEventListener('click', function () { doExchange(true); });
+
+    /* 商城 */
     $('#shopClose').addEventListener('click', function () { closeModal('shopModal'); });
     $('#shopModal').addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-buy]') : null;
       if (btn) { buyItem(btn.dataset.buy); return; }
     });
 
+    /* 账号 */
     $('#accBtn').addEventListener('click', function () { renderAcc(); openModal('accModal'); });
     $('#loginBtn').addEventListener('click', doLogin);
     $('#registerBtn').addEventListener('click', doRegister);
@@ -3146,6 +3327,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     });
     $('#accClose').addEventListener('click', function () { closeModal('accModal'); });
 
+    /* 设置 */
     $('#setBtn').addEventListener('click', function () {
       renderSetUI();
       openModal('setModal');
@@ -3170,6 +3352,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
       volTimer = setTimeout(function () { SFX.tap(); }, 90);
     });
 
+    /* 公告 */
     $('#noticeBtn').addEventListener('click', function () {
       renderNotice();
       openModal('noticeModal');
@@ -3223,6 +3406,7 @@ html[data-theme="light"] .vol-slider::-moz-range-thumb{background:#000;}
     refreshHome();
     renderAcc();
     renderSetUI();
+    syncExUI();
     bindAudioUnlock();
     bindEvents();
     applyVolume();
